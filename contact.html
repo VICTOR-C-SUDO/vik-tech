@@ -1,355 +1,169 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6563021663039413"
-     crossorigin="anonymous"></script>
-    <title>Contact | Viktor</title>
-
-    <link rel="stylesheet" href="style.css">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-     
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Viktor</title>
+<meta name="description" content="VIK TECH: the portfolio of Viktor, frontend developer.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6563021663039413" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className="js"</script>
 </head>
-
 <body>
-
-    <!-- ================= NAVBAR ================= -->
-
-    <header class="navbar">
-  <a href="index.html" class="logo">
-            𝓣𝓔𝓒𝓗
-            <h1>VIK </h1>
-        </a>
-       
-<button class="menu-btn">☰</button>
-        <nav>
-            <ul class="nav-links">
-
-                <li>
-                    <a href="index.html">
-                        Home
-                    </a>
-                </li>
-
-                <li>
-                    <a href="about.html">
-                        About
-                    </a>
-                </li>
-
-                <li>
-                    <a href="project.html">
-                        Projects
-                    </a>
-                </li>
-
-                <li>
-                    <a href="contact.html" class="active">
-                        Contact
-                    </a>
-                </li>
-                <li>
-                    <a href="service.html">
-                        Service
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-    <i class="fa-solid fa-moon"></i>
-</button>
-    </header>
-
-
-    <!-- ================= CONTACT PAGE ================= -->
-
-    <main>
-
-        <!-- CONTACT HERO -->
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <div class="hero-small">
+<header class="navbar">
+<a href="index.html" class="logo">VIK <span>𝓣𝓔𝓒𝓗</span></a>
+<nav aria-label="Main"><ul class="nav-links" id="nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="project.html">Projects</a></li><li><a href="service.html">Services</a></li><li><a href="contact.html" class="active" aria-current="page">Contact</a></li></ul></nav>
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark and light mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+<button class="menu-btn" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+</header>
+<main>
+<!-- CONTACT HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="hero-small">
                     Get In Touch
                 </div>
-
-                <h1>
+<h1>
                     Let's Build
                     <span>Something.</span>
-                </h1>
-
-                <p>
+</h1>
+<p>
                     Have a website idea, business project or
                     creative concept? I'd love to hear about it.
                 </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= CONTACT AREA ================= -->
-
-        <section>
-
-            <div class="contact-container">
-
-                <div class="section-title">
-
-                    <small>Contact Me</small>
-
-                    <h2>
+</div>
+</section>
+<!-- ================= CONTACT AREA ================= -->
+<section>
+<div class="contact-container">
+<div class="section-title reveal">
+<small>Contact Me</small>
+<h2>
                         Start a Conversation
                     </h2>
-
-                    <p>
+<p>
                         Tell me what you have in mind and I'll
                         get back to you.
                     </p>
-
-                </div>
-
-
-                <!-- CONTACT FORM -->
-
-                <section class="contact-form-section">
-
-    <div class="contact-form-container">
-
-        <div class="contact-form-heading">
-            <span>GET IN TOUCH</span>
-            <h2>Let's Work Together</h2>
-            <p>
+</div>
+<!-- CONTACT FORM -->
+<section class="contact-form-section">
+<div class="contact-form-container reveal">
+<div class="contact-form-heading">
+<span>GET IN TOUCH</span>
+<h2>Let's Work Together</h2>
+<p>
                 Have a project in mind? Fill out the form below and
                 I'll get back to you through WhatsApp.
             </p>
-        </div>
-
-        <form id="contact-form">
-
-            <div class="form-row">
-
-                <div class="form-group">
-                    <label for="name">Your Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        placeholder="Enter your name"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Your Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-                </div>
-
-            </div>
-
-            <div class="form-group">
-                <label for="subject">Subject</label>
-                <input
-                    type="text"
-                    id="subject"
-                    placeholder="What can I help you with?"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="message">Your Message</label>
-                <textarea
-                    id="message"
-                    rows="7"
-                    placeholder="Tell me about your project..."
-                    required
-                ></textarea>
-            </div>
-
-            <button type="submit" class="send-btn">
-                <i class="fab fa-whatsapp"></i>
+</div>
+<form id="contact-form">
+<div class="form-row">
+<div class="form-group">
+<label for="name">Your Name</label>
+<input id="name" placeholder="Enter your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Your Email</label>
+<input id="email" placeholder="Enter your email" required="" type="email"/>
+</div>
+</div>
+<div class="form-group">
+<label for="subject">Subject</label>
+<input id="subject" placeholder="What can I help you with?" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="message">Your Message</label>
+<textarea id="message" placeholder="Tell me about your project..." required="" rows="7"></textarea>
+</div>
+<button class="send-btn" type="submit">
+<i class="fab fa-whatsapp"></i>
                 Send Message
             </button>
-
-        </form>
-
-    </div>
-
-
-
-
-
-        </section>
-
-
-        <!-- ================= CONTACT OPTIONS ================= -->
-
-        <section>
-
-            <div class="section-title">
-
-                <small>Other Ways</small>
-
-                <h2>
+</form>
+<div class="social-links"><a aria-label="tiktok" href="http://www.tiktok.com/@viktech2026" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-tiktok"></i></a><a aria-label="github" href="https://github.com/VICTOR-C-SUDO" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-github"></i></a><a aria-label="youtube" href="https://www.youtube.com/@codeAnimates-q5g" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-youtube"></i></a><a aria-label="linkedin" href="https://www.linkedin.com/in/tech-with-viktor-a904b2437" rel="noopener" target="_blank"><i aria-hidden="true" class="fa-brands fa-linkedin"></i></a></div></div>
+</section>
+<!-- ================= CONTACT OPTIONS ================= -->
+<section>
+<div class="section-title reveal">
+<small>Other Ways</small>
+<h2>
                     Connect With Me
                 </h2>
-
-            </div>
-
-
-            <div class="card-grid">
-
-
-                <!-- EMAIL -->
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        @
-                    </div>
-
-                    <h3>
+</div>
+<div class="card-grid">
+<!-- EMAIL -->
+<div class="card reveal">
+<div class="card-icon"><i aria-hidden="true" class="fa-solid fa-envelope"></i></div>
+<h3>
                         Email
                     </h3>
-
-                    <p>
+<p>
                         Send me an email for project inquiries
                         and business discussions.
                     </p>
-
-                    <br>
-
-                    <a
-                        href="mailto:techwithviktor1@email.com"
-                        class="btn btn-outline">
+<br/>
+<a class="btn btn-outline" href="mailto:techwithviktor1@email.com">
 
                         Email Me
 
                     </a>
-
-                </div>
-
-
-                <!-- WHATSAPP -->
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        ☎
-                    </div>
-
-                    <h3>
+</div>
+<!-- WHATSAPP -->
+<div class="card reveal">
+<div class="card-icon"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></div>
+<h3>
                         WhatsApp
                     </h3>
-
-                    <p>
+<p>
                         Chat with me directly on WhatsApp
                         for quick communication.
                     </p>
-
-                    <br>
-
-                    <a
-                        href="    https://wa.me/2349076494022?text=Hello%20viktor,%20i%20would%20like%20to%20work%20with%20you      "target="_blank     "
-                        target="_blank"
-                        class="btn btn-outline">
+<br/>
+<a class="btn btn-outline" href="https://wa.me/2349076494022?text=Hello%20viktor,%20i%20would%20like%20to%20work%20with%20you" rel="noopener noreferrer" target="_blank">
 
                         WhatsApp Me
 
                     </a>
-
-                </div>
-
-
-                <!-- SOCIAL -->
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        ✦
-                    </div>
-
-                    <h3>
+</div>
+<!-- SOCIAL -->
+<div class="card reveal">
+<div class="card-icon"><i aria-hidden="true" class="fa-solid fa-hashtag"></i></div>
+<h3>
                         Social Media
                     </h3>
-
-                    <p>
+<p>
                         Follow my work and see what I'm
                         building online.
                     </p>
-
-                    <br>
-
-                    <a
-                        href=" http://www.tiktok.com/@viktech2026" target="_blank"rel="noopener noreferrer "
-                        class="btn btn-outline">
+<br/>
+<a class="btn btn-outline" href="http://www.tiktok.com/@viktech2026" rel="noopener noreferrer" target="_blank">
 
                         Follow Me
 
                     </a>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= CTA ================= -->
-
-        <section>
-
-            <div class="section-title">
-
-                <small>Have An Idea?</small>
-
-                <h2>
+</div>
+</div>
+</section>
+<!-- ================= CTA ================= -->
+<section>
+<div class="section-title reveal">
+<small>Have An Idea?</small>
+<h2>
                     Let's Make It Real.
                 </h2>
-
-                <p>
+<p>
                     Your idea could be the next project
                     featured on this portfolio.
                 </p>
+</div>
+</section>
 
-            </div>
-
-        </section>
-<button id="backToTop" class="back-to-top" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
-    </main>
-
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <p>
-            © <span id="year"></span> Viktor.
-            All Rights Reserved.
-        </p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script src="script.js"></script>
-
+</div></section></main>
+<footer><p>© <span id="year"></span> Viktor. All Rights Reserved.</p></footer>
+<a class="wa" href="https://wa.me/2349076494022?text=Hello%20Viktor,%20I%20would%20like%20to%20work%20with%20you" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="script.js"></script>
 </body>
-
 </html>
-
