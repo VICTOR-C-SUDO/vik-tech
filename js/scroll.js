@@ -9,7 +9,10 @@ export function initScroll(stops) {
     target = (i + f) / last;
     pct = Math.round(Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100);
   }
-  addEventListener('scroll', read, { passive: true });
+  if (window.gsap && window.ScrollTrigger) { // GSAP ScrollTrigger reports scroll progress for the whole page
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: read, onRefresh: measure });
+  } else addEventListener('scroll', read, { passive: true });
   addEventListener('resize', measure);
   measure();
   return { get target() { return target; }, get percent() { return pct; }, measure,

@@ -25,3 +25,4 @@ main>section.stop{min-height:100svh;padding:110px 0 120px;display:flex;flex-dire
 @media(prefers-reduced-motion:reduce){.wrap{opacity:1!important}}
 .hud-dots button::after{content:"";position:absolute;inset:-14px -3px}.wrap,.hud{-webkit-backdrop-filter:blur(16px)}
 @media(pointer:coarse){.hud{padding:12px 14px}.hud-dots button{width:12px;height:12px}}
+#final .name{letter-spacing:.5em;color:var(--v);font-weight:600}

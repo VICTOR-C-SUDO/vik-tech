@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { center, LOGO } from './camera-paths.js';
+import { center } from './camera-paths.js';
+import { makeCar } from './car.js';
 export const mobile = matchMedia('(max-width:760px)').matches;
 const V = 0xa855f7;
 const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -25,7 +26,7 @@ export function makeScene(cv, shots) {
   scene.add(new THREE.AmbientLight(0x7a5ae0, 0.8));
   const key = new THREE.PointLight(0xb46cff, 80, 40); key.position.set(0, 2, -3); camera.add(key);
   const spin = [];
-  const grid = new THREE.GridHelper(500, 100, 0x6d3bff, 0x2a1850); grid.position.set(0, -3, -80); grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
+  const grid = new THREE.GridHelper(500, 100, 0x6d3bff, 0x2a1850); grid.position.set(0, 0, -60); grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
   const n = mobile ? 500 : 1400, p = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() - 0.5) * 70; p[i * 3 + 1] = (Math.random() - 0.5) * 30; p[i * 3 + 2] = 25 - Math.random() * 190; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(p, 3));
@@ -34,10 +35,10 @@ export function makeScene(cv, shots) {
   const set = i => { const g = new THREE.Group(); groups.push(g); g.position.copy(center(i)); scene.add(g); return g; };
   const add = (g, geo, o, f) => { const m = new THREE.Mesh(geo, mat()); m.add(edges(geo)); m.position.set(...o); g.add(m); if (f) spin.push(t => f(m, t)); return m; };
   // 1 About: floating interface panels
-  let g = set(1);
+  let g = set(4);
   [[-1.8, 1, 0], [1.2, 1.4, -1], [-0.4, -0.3, 1], [2, -0.6, 0.5], [0, 2.4, -2]].forEach((o, k) => add(g, new THREE.BoxGeometry(2.2, 1.4, 0.06), o, (m, t) => { m.position.y = o[1] + Math.sin(t + k) * 0.25; m.rotation.y = Math.sin(t * 0.4 + k) * 0.4; }));
   // 2 Skills: ring of crystals with labels
-  g = set(2);
+  g = set(5);
   ['HTML5', 'CSS3', 'JavaScript', 'React', 'Git', 'GitHub', 'Responsive', 'AI-Assisted'].forEach((s, k) => {
     const a = k / 8 * Math.PI * 2, x = Math.cos(a) * 3, z = Math.sin(a) * 3;
     add(g, new THREE.OctahedronGeometry(0.5), [x, 0, z], (m, t) => { m.rotation.y = t + k; });
@@ -45,10 +46,10 @@ export function makeScene(cv, shots) {
   });
   spin.push(t => { g.rotation.y = t * 0.15; });
   // 3 Services: arc of slabs
-  g = set(3);
+  g = set(8);
   for (let k = 0; k < 6; k++) { const a = (k - 2.5) * 0.45; add(g, new THREE.BoxGeometry(1.5, 2.2, 0.1), [Math.sin(a) * 4, Math.sin(k) * 0.3, -Math.cos(a) * 4 + 3], (m, t) => { m.rotation.y = -(k - 2.5) * 0.45 + Math.sin(t + k) * 0.1; }); }
   // 4 Projects: four screens with real previews or honest placeholders
-  g = set(4);
+  g = set(6);
   const loader = new THREE.TextureLoader();
   shots.forEach((s, k) => {
     const m = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
@@ -59,26 +60,24 @@ export function makeScene(cv, shots) {
     screen.position.z = 0.05; fr.add(screen);
   });
   // 5 Showcase: huge glowing frame inside a ring
-  g = set(5);
+  g = set(7);
   add(g, new THREE.TorusGeometry(3, 0.04, 8, 90), [0, 0, 0], (m, t) => { m.rotation.z = t * 0.2; });
   add(g, new THREE.BoxGeometry(3.4, 2.1, 0.08), [0, 0, 0], (m, t) => { m.rotation.y = Math.sin(t * 0.5) * 0.3; });
   // 6 Process: six nodes on a rising line
-  g = set(6);
+  g = set(3);
   const pts = [...Array(6)].map((_, k) => new THREE.Vector3((k - 2.5) * 1.5, (k - 2.5) * 0.6, Math.sin(k) * 0.8));
   g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: V })));
   pts.forEach((v, k) => add(g, new THREE.SphereGeometry(0.3, 16, 16), v.toArray(), (m, t) => { m.scale.setScalar(1 + Math.sin(t * 2 - k) * 0.15); }));
   // 7 Why: wireframe core
-  g = set(7);
+  g = set(2);
   add(g, new THREE.IcosahedronGeometry(2.4, 1), [0, 0, 0], (m, t) => { m.rotation.set(t * 0.2, t * 0.3, 0); });
   // 8 Contact: portal rings
-  g = set(8);
+  g = set(9);
   for (let k = 0; k < 4; k++) add(g, new THREE.TorusGeometry(1.2 + k * 0.35, 0.03, 8, 80), [0, 0, -k * 0.6], (m, t) => { m.rotation.z = t * (0.3 + k * 0.1) * (k % 2 ? -1 : 1); });
-  // 10 Logo
-  const logoMat = new THREE.MeshBasicMaterial({ map: tex(drawLogo()), transparent: true, fog: false, toneMapped: false });
-  const logo = new THREE.Mesh(new THREE.PlaneGeometry(LOGO.w, LOGO.h), logoMat); logo.position.set(0, 0, LOGO.z); scene.add(logo);
-  const halo = new THREE.Mesh(new THREE.CircleGeometry(16, 48), new THREE.MeshBasicMaterial({ color: 0x6d3bff, transparent: true, opacity: 0.12, fog: false })); halo.position.set(0, 0, LOGO.z - 1); scene.add(halo);
+  const car = makeCar(renderer, drawLogo(), mobile); scene.add(car.group);
+  const logoMat = { opacity: 1 };
   return {
-    camera, logoMat,
+    camera, logoMat, car,
     resize(w, h) { groups.forEach(g => g.scale.setScalar(w / h < 0.85 ? 0.62 : 1)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
     render(t) { spin.forEach(f => f(t)); renderer.render(scene, camera); }
   };
